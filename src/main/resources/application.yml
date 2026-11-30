@@ -7,8 +7,8 @@ spring:
   application:
     name: stock-in-out-backend
 
-  config:
-    import: file:./application-secrets.yml
+#  config:
+#    import: file:./application-secrets.yml
 
   datasource:
     url: ${SUPABASE_DB_URL:jdbc:postgresql://localhost:5432/postgres?prepareThreshold=0}
