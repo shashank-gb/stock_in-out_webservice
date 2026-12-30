@@ -49,12 +49,12 @@ spring:
 app:
   ai:
     datasource:
-      url: ${AI_READONLY_DB_URL:${SUPABASE_DB_URL:jdbc:postgresql://localhost:5432/postgres?prepareThreshold=0}}
-      username: ${AI_READONLY_DB_USER:ai_readonly_user}
-      password: ${AI_READONLY_DB_PASSWORD:}
+      url: ${spring.datasource.url}
+      username: ${AI_DB_USERNAME:ai_readonly_user}
+      password: ${AI_DB_PASSWORD:}
       driver-class-name: org.postgresql.Driver
       hikari:
-        maximum-pool-size: 5
+        maximum-pool-size: 3
         minimum-idle: 0
         connection-timeout: 5000
         idle-timeout: 300000

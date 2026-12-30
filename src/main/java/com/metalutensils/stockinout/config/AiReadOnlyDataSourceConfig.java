@@ -48,21 +48,25 @@ public class AiReadOnlyDataSourceConfig {
     public HikariDataSource aiReadOnlyDataSource(
             @Qualifier("aiReadOnlyDataSourceProperties") DataSourceProperties aiProps,
             @Qualifier("primaryDataSourceProperties") DataSourceProperties primaryProps) {
+        // Reuse the exact main datasource URL (no separate AI_DB_URL required)
+        if (aiProps.getUrl() == null || aiProps.getUrl().isBlank()) {
+            aiProps.setUrl(primaryProps.getUrl());
+        }
         HikariDataSource ds = aiProps.initializeDataSourceBuilder()
                 .type(HikariDataSource.class)
                 .build();
         ds.setReadOnly(true);
 
         if (aiProps.getPassword() == null || aiProps.getPassword().isBlank()) {
-            log.warn("AI_READONLY_DB_PASSWORD is not configured. Create ai_readonly_user in Supabase using "
-                    + "src/main/resources/sql/ai_readonly_role.sql and set AI_READONLY_DB_PASSWORD before calling POST /api/v1/ai/ask.");
+            log.warn("AI_DB_PASSWORD is not configured. Create ai_readonly_user in Supabase using "
+                    + "src/main/resources/sql/ai_readonly_role.sql and set AI_DB_PASSWORD before calling POST /api/v1/ai/ask.");
         }
         if (aiProps.getUsername() != null && aiProps.getUsername().equalsIgnoreCase(primaryProps.getUsername())) {
             log.warn("AI read-only datasource is using the same username ('{}') as the primary read-write datasource! "
-                    + "Switch AI_READONLY_DB_USER to a dedicated SELECT-only role (ai_readonly_user) in production.",
+                    + "Switch AI_DB_USERNAME to a dedicated SELECT-only role (ai_readonly_user) in production.",
                     aiProps.getUsername());
         }
-        log.info("Configured restricted read-only DataSource for AI analytics (user: {})", aiProps.getUsername());
+        log.info("Configured restricted read-only DataSource for AI analytics reusing main DB URL (user: {})", aiProps.getUsername());
         return ds;
     }
 
