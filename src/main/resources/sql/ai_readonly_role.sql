@@ -2,7 +2,7 @@
 -- Supabase / PostgreSQL Read-Only Role Setup for Phase 1 "Ask AI" Analytics
 -- Run this script once in the Supabase SQL Editor as postgres/admin.
 -- Replace '<STRONG_UNIQUE_PASSWORD>' with a strong generated password and store
--- it in AI_READONLY_DB_PASSWORD (env var or application-secrets.yml).
+-- it in AI_DB_PASSWORD (env var or application-secrets.yml).
 -- =============================================================================
 
 -- 1. Create dedicated read-only login role
@@ -62,4 +62,4 @@ FROM ai_readonly_user;
 -- 6. Supabase Connection Note:
 --    When connecting via Supavisor Transaction Pooler (port 6543), use username format:
 --      ai_readonly_user.<YOUR_SUPABASE_PROJECT_REF>
---    and keep `?prepareThreshold=0` on AI_READONLY_DB_URL.
+--    (via AI_DB_USERNAME) and keep `?prepareThreshold=0` on the shared SUPABASE_DB_URL / SPRING_DATASOURCE_URL.
