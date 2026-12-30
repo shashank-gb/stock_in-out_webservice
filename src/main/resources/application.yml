@@ -7,8 +7,8 @@ spring:
   application:
     name: stock-in-out-backend
 
-#  config:
-#    import: file:./application-secrets.yml
+  config:
+    import: file:./application-secrets.yml
 
   datasource:
     url: ${SUPABASE_DB_URL:jdbc:postgresql://localhost:5432/postgres?prepareThreshold=0}
@@ -43,8 +43,28 @@ spring:
         api-key: ${GEMINI_API_KEY}
         chat:
           options:
-            model: gemini-3.8-flash
-            temperature: 0.1
+            model: ${GEMINI_MODEL:gemini-2.5-flash}
+            temperature: 0.0
+
+app:
+  ai:
+    datasource:
+      url: ${AI_READONLY_DB_URL:${SUPABASE_DB_URL:jdbc:postgresql://localhost:5432/postgres?prepareThreshold=0}}
+      username: ${AI_READONLY_DB_USER:ai_readonly_user}
+      password: ${AI_READONLY_DB_PASSWORD:}
+      driver-class-name: org.postgresql.Driver
+      hikari:
+        maximum-pool-size: 5
+        minimum-idle: 0
+        connection-timeout: 5000
+        idle-timeout: 300000
+        max-lifetime: 1800000
+        initialization-fail-timeout: -1
+        read-only: true
+        pool-name: AiReadOnlyHikariCP
+    query:
+      statement-timeout-ms: 5000
+      max-rows: 50
 
 logging:
   level:
